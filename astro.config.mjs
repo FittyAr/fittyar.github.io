@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 /** Fichas de proyectos que se mudaron a su propio sitio: solo redirigen. */
-const REDIRECTED_PROJECTS = ['cardfile', 'certaro', 'cardscape', 'pairee'];
+const REDIRECTED_PROJECTS = ['notechest', 'cardfile', 'certaro', 'cardscape', 'pairee'];
 
 /** 'https://fitty.ar/es/pages/about' -> '.../about.html' */
 const withHtml = (url) => (url.endsWith('.html') || url.endsWith('/') ? url : `${url}.html`);

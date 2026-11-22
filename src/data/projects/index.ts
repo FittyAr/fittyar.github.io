@@ -6,7 +6,7 @@ import { pairee } from './pairee';
 import { polyglotCli } from './polyglot-cli';
 import { certaro } from './certaro';
 import { flotaHas } from './flota-has';
-import { cardfile } from './cardfile';
+import { notechest } from './notechest';
 import { catalogoTechparts } from './catalogo-techparts';
 import { electroObra } from './electro-obra';
 import { umbral } from './umbral';
@@ -25,7 +25,7 @@ export const projects: readonly Project[] = [
   cardscape,
   certaro,
   flotaHas,
-  cardfile,
+  notechest,
   catalogoTechparts,
   electroObra,
 ] as const;
@@ -43,7 +43,7 @@ export {
   cardscape,
   certaro,
   flotaHas,
-  cardfile,
+  notechest,
   catalogoTechparts,
   electroObra,
 };
