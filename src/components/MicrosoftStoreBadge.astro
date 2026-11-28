@@ -11,6 +11,10 @@ interface Props {
 }
 
 const { href, label = 'Get it from Microsoft' } = Astro.props;
+
+// Store ID de 12 caracteres, sacado de https://apps.microsoft.com/detail/<ID>.
+// En Windows se usa para abrir la app de la Store directamente.
+const storeId = href.match(/\/detail\/([A-Za-z0-9]{12})/)?.[1];
 ---
 
 <a
@@ -19,6 +23,7 @@ const { href, label = 'Get it from Microsoft' } = Astro.props;
   target="_blank"
   rel="noopener noreferrer"
   aria-label={label}
+  data-store-id={storeId}
 >
   <span class="ms-squares" aria-hidden="true">
     <span class="ms-sq ms-sq-1"></span>
@@ -28,6 +33,42 @@ const { href, label = 'Get it from Microsoft' } = Astro.props;
   </span>
   <span class="ms-text">{label}</span>
 </a>
+
+<script>
+  // En Windows, el click abre la app de Microsoft Store con el protocolo
+  // ms-windows-store:// en vez de la página web. Si la app no se abre (la
+  // ventana nunca pierde el foco), cae a la ficha web en apps.microsoft.com.
+  // Fuera de Windows no se intercepta nada: queda el link https normal.
+  // Delegado en document para que siga andando con las view transitions.
+  const ua = navigator as Navigator & { userAgentData?: { platform?: string } };
+  const isWindows =
+    ua.userAgentData?.platform === 'Windows' || /Windows NT/.test(navigator.userAgent);
+
+  const w = window as Window & { __msStoreBadge?: boolean };
+  if (isWindows && !w.__msStoreBadge) {
+    w.__msStoreBadge = true;
+    document.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const badge = (e.target as Element | null)?.closest<HTMLAnchorElement>('a.ms-badge[data-store-id]');
+      if (!badge) return;
+
+      e.preventDefault();
+      const webUrl = badge.href;
+      let left = false;
+      const onLeave = () => { left = true; };
+      window.addEventListener('blur', onLeave, { once: true });
+      document.addEventListener('visibilitychange', onLeave, { once: true });
+
+      window.location.href = `ms-windows-store://pdp/?ProductId=${badge.dataset.storeId}`;
+
+      window.setTimeout(() => {
+        window.removeEventListener('blur', onLeave);
+        document.removeEventListener('visibilitychange', onLeave);
+        if (!left) window.location.href = webUrl;
+      }, 1500);
+    });
+  }
+</script>
 
 <style is:global>
   /* Wrapper de cards que contienen un badge de store. Define el layout
