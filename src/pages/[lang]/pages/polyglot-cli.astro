@@ -2,6 +2,8 @@
 import Layout from '../../../layouts/Layout.astro';
 import Carousel from '../../../components/Carousel.astro';
 import CodeBlock from '../../../components/CodeBlock.astro';
+import MicrosoftStoreBadge from '../../../components/MicrosoftStoreBadge.astro';
+import { polyglotCli } from '../../../data/projects/polyglot-cli';
 import { useTranslations, isLocale, DEFAULT_LOCALE, type Locale } from '../../../i18n/utils';
 import copy from '../../../i18n/projects/polyglot-cli';
 
@@ -50,6 +52,7 @@ const eyebrow = t('project_detail.open_source_eyebrow');
             </svg>
           </a>
           <a class="button button-ghost" href={`/${locale}/pages/projects.html`}>{t('project_detail.otros_proyectos')}</a>
+          <MicrosoftStoreBadge href={polyglotCli.storeUrl!} />
         </div>
       </div>
 

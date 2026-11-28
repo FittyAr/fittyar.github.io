@@ -4,6 +4,7 @@ import type { Project } from './types';
  * PolyglotCLI - Traductor incremental de PDFs en .NET 10.
  * Procesa pagina por pagina para no reventar la RAM. Soporta
  * OCR local con modelos de vision.
+ * Publicado también en la Microsoft Store.
  */
 export const polyglotCli: Project = {
   slug: 'polyglot-cli',
@@ -31,6 +32,7 @@ export const polyglotCli: Project = {
   href: '/pages/polyglot-cli.html',
   external: false,
   status: 'producto',
+  storeUrl: 'https://apps.microsoft.com/detail/9P5KVCHTJQNK',
   highlight: 'dotnet',
   stack: [
     { es: '.NET 10 · C#', en: '.NET 10 · C#' },
