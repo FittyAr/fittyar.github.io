@@ -71,31 +71,41 @@ const storeId = href.match(/\/detail\/([A-Za-z0-9]{12})/)?.[1];
 </script>
 
 <style is:global>
-  /* Wrapper de cards que contienen un badge de store. Define el layout
-     para que la card-link ocupe la mayor parte y el badge se vea
-     como un botón independiente abajo. */
+  /* Wrapper de cards que contienen un badge de store: la card-link ocupa
+     todo el alto disponible y el badge va pegado debajo del contenido. */
   .card-with-store {
     display: flex;
     flex-direction: column;
     gap: 0;
   }
 
-  /* Anchor que cubre toda la card. Todo el contenido visible va adentro.
-     position: relative para que el badge (z-index: 2) pueda quedar encima. */
+  /* Anchor con todo el contenido visible. Usa la misma grilla que .card
+     (gap 0.75rem, filas que se estiran) para que se vea igual que las
+     cards sin badge de la misma fila. */
   .card-link {
     position: relative;
-    display: block;
+    display: grid;
+    gap: 0.75rem;
+    flex: 1 1 auto;
     color: inherit;
     text-decoration: none;
   }
 
-  /* El badge va en su propia zona, no debe disparar la navegación de la card. */
+  /* El badge va en su propia zona, alineado con el texto de la card;
+     no debe disparar la navegación de la card. */
   .card-with-store .ms-badge-wrap {
     position: relative;
     z-index: 2;
-    padding: var(--s-4) var(--s-5) var(--s-5);
-    margin-top: auto;
+    margin-top: 1.25rem;
   }
+
+  /* Mismo hover que las cards que son un <a> enteras. */
+  .card-with-store:has(.card-link:hover) {
+    transform: translateY(-3px);
+    border-color: var(--color-border-amber);
+    background: var(--color-soft);
+  }
+  .card-with-store:has(.card-link:hover)::before { opacity: 0.5; }
 
   /* Badge oficial "Get it from Microsoft" */
   .ms-badge {
