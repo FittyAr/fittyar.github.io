@@ -4,6 +4,7 @@
 
 import { pairee } from './pairee';
 import { polyglotCli } from './polyglot-cli';
+import { freekraken } from './freekraken';
 import { certaro } from './certaro';
 import { flotaHas } from './flota-has';
 import { notechest } from './notechest';
@@ -20,6 +21,7 @@ export type { ProjectCategory, ProjectStatus, ProjectHighlight } from './types';
 /** Array completo de proyectos, en el orden en que aparecen en la lista. */
 export const projects: readonly Project[] = [
   pairee,
+  freekraken,
   polyglotCli,
   umbral,
   cardscape,
@@ -38,6 +40,7 @@ export const featured: readonly Project[] = projects.filter(
 /** Re-exports individuales por si alguna pagina necesita uno puntual. */
 export {
   pairee,
+  freekraken,
   polyglotCli,
   umbral,
   cardscape,

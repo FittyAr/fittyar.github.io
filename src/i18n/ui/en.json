@@ -107,7 +107,8 @@
     "featured_stack_aria": "Project stack",
     "terminal_note_polyglot": "local ocr",
     "terminal_note_umbral": "self-hosted portal",
-    "terminal_note_cardscape": "kanban + mcp"
+    "terminal_note_cardscape": "kanban + mcp",
+    "terminal_note_freekraken": "git client"
   },
   "about": {
     "title": "About | fitty.ar",
@@ -130,7 +131,7 @@
     "terminal_key_shipped": "shipped",
     "terminal_key_shipped_val": "certaro, flotahas (clients)",
     "terminal_key_side": "side",
-    "terminal_key_side_val": "polyglotcli, notechest, pairee, umbral, cardscape",
+    "terminal_key_side_val": "freekraken, polyglotcli, notechest, pairee, umbral, cardscape",
     "terminal_key_next": "next",
     "terminal_key_next_val": "certaro: full erp",
     "terminal_key_langs": "langs",
@@ -177,6 +178,9 @@
     "journey_06_period": "ai + kanban",
     "journey_06_title": "Cardscape — kanban with MCP",
     "journey_06_body": "Self-hosted kanban in .NET 10 + Blazor with a first-party MCP server: any AI client can read, create and move cards. Multi-database, open source.",
+    "journey_07_period": "git",
+    "journey_07_title": "FreeKraken — desktop Git client",
+    "journey_07_body": "A native Git client in Rust + GPUI, free and with no paid features. Commit graph, line-level staging, undo for almost everything and PRs across five forges. Reads with gitoxide, writes with your real git. 1.0 out for Windows, Linux and macOS.",
     "principle_01_title": "Software that ships",
     "principle_01_body": "Small, reversible, measurable releases. One change at a time that you can understand and revert.",
     "principle_02_title": "Local-first when possible",
