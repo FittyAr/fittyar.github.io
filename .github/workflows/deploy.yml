@@ -1,5 +1,5 @@
 # Builds the site with Astro and deploys to GitHub Pages.
-# Uses pnpm (el package.json declara packageManager: pnpm@11.x).
+# Uses pnpm (el package.json declara packageManager: pnpm@12.x).
 name: Deploy Astro site to GitHub Pages
 
 on:
